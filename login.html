@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login Amoroso — Corazón centrado</title>
+<style>
+  :root{
+    --heart-size: 300px;    /* ajusta el tamaño del corazón */
+    --heart-color: #ff4d6d;
+    --bg1: linear-gradient(135deg,#ff9a9e,#fecfef);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background: var(--bg1);
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, Arial;
+  }
+
+  /* CORAZÓN */
+  .heart {
+    --s: var(--heart-size);
+    position: relative;
+    width: var(--s);
+    height: var(--s);
+    background: var(--heart-color);
+    transform: rotate(-45deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+    animation: beat 1.2s infinite;
+    flex-shrink:0;
+  }
+
+  .heart::before,
+  .heart::after{
+    content: "";
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    background: var(--heart-color);
+    border-radius: 50%;
+  }
+  .heart::before{
+    top: calc(-1 * var(--s) / 2);
+    left: 0;
+  }
+  .heart::after{
+    left: calc(var(--s) / 2);
+    top: 0;
+  }
+
+  /* LATIDO */
+  @keyframes beat{
+    0%,100%{ transform: rotate(-45deg) scale(1) }
+    25%{ transform: rotate(-45deg) scale(1.04) }
+    50%{ transform: rotate(-45deg) scale(1.08) }
+    75%{ transform: rotate(-45deg) scale(1.04) }
+  }
+
+  /* FORMULARIO */
+  .login-form{
+    transform: rotate(45deg);
+    width: 78%;
+    text-align:center;
+    z-index:2;
+  }
+  .login-form h2{
+    color:white;
+    margin:0 0 10px;
+    font-size:20px;
+  }
+
+  .login-form input{
+    width:100%;
+    padding:10px 12px;
+    margin:8px 0;
+    border-radius:18px;
+    border: none;
+    outline:none;
+    font-size:15px;
+  }
+
+  .login-form button{
+    margin-top:8px;
+    width:100%;
+    padding:10px 12px;
+    border-radius:18px;
+    border:0;
+    background: rgba(255,255,255,0.95);
+    color: var(--heart-color);
+    font-weight:700;
+    cursor:pointer;
+    transition: transform .14s ease, box-shadow .14s;
+  }
+  .login-form button:active{ transform: translateY(1px) }
+  .login-form button:hover{ box-shadow: 0 6px 18px rgba(0,0,0,0.12) }
+</style>
+</head>
+<body>
+  <div class="heart">
+    <form class="login-form" onsubmit="goToLove(event)">
+      <h2>💖 Inicia sesión</h2>
+      <input type="text" name="user" placeholder="Usuario" required autocomplete="username" />
+      <input type="password" name="pass" placeholder="Contraseña" required autocomplete="current-password" />
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+
+<script>
+  function goToLove(e){
+    e.preventDefault();
+
+    const user = document.querySelector('input[name="user"]').value;
+    const pass = document.querySelector('input[name="pass"]').value;
+
+    // Lista de usuarios válidos
+    const users = {
+      "carajo": "8",
+      "princesa": "teamo",
+      "novio": "feliz"
+    };
+
+    if(users[user] && users[user] === pass){
+      // acceso correcto
+      alert("💖 Bienvenida Mi amor "  + " 💖");
+      window.location.href = 'propuestasino.html';
+    } else {
+      alert("Usuario o contraseña incorrectos 💔");
+    }
+  }
+</script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Quieres ser mi pareja?</title>
+  <style>
+    :root{--bg:#fff3eb;--accent:#ff6b7a;--muted:#5c5c5c}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins', system-ui, sans-serif;}
+    body{display:grid;place-items:center;background:var(--bg);color:#333}
+
+    .card{width:min(720px,94vw);background:#fff;padding:28px;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.15);border:1px solid rgba(0,0,0,0.05)}
+    header{display:flex;gap:16px;align-items:center}
+    h1{font-size:1.6rem;margin:0;color:#d6336c}
+    p.lead{color:var(--muted);margin:12px 0 24px}
+
+    .question{display:flex;flex-direction:column;gap:18px;align-items:center}
+    .buttons{display:flex;gap:18px}
+    button{padding:12px 20px;border-radius:12px;border:0;font-weight:600;font-size:1rem;cursor:pointer}
+    .yes{background:#ff6b7a;color:#fff;box-shadow:0 4px 14px rgba(255,107,122,0.4)}
+    .no{background:#555;color:#fff;position:relative}
+
+    .btn-wrap{width:420px;height:120px;display:flex;align-items:center;justify-content:center;position:relative}
+
+    .overlay{position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.7);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s ease; z-index: 1000;
+  overflow-y: auto;}
+    .overlay.show{opacity:1;pointer-events:auto}
+
+    /* Estilo del mensaje tipo la imagen */
+    .overlay-card{background:#fff3eb;width:min(900px,96vw);padding:30px;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);text-align:center;position:relative}
+    .overlay-card h2{color:#d6336c;margin:18px 0 12px;font-size:1.8rem}
+    .overlay-card p{color:#5c5c5c;font-size:1.1rem;margin:0 0 18px}
+    .overlay-card img{max-width:100%;border-radius:12px;margin:18px 0}
+
+    .close{margin-top:12px;padding:10px 16px;border-radius:10px;border:0;background:#ff6b7a;color:#fff;cursor:pointer;text-decoration: none;}
+
+    .beat{animation:beat 1s infinite}
+    @keyframes beat{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+    @media (max-width:520px){.btn-wrap{width:100%;height:140px}.buttons{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div>
+        <h1>¿Puedo ser tu Novio?</h1>
+        <p class="lead">Sabes que te lo suelo preguntar cada cierto tiempo asi que.... ¿Me permites acompañarte en esta aventura?</p>
+      </div>
+    </header>
+
+    <section class="question">
+      <div style="font-size:1.1rem">Pulsa una opción:</div>
+
+      <div class="btn-wrap" id="btnWrap">
+        <div class="buttons">
+          <button class="yes" id="yesBtn">Sí, gogogo ❤️</button>
+          <button class="no" id="noBtn">No</button>
+        </div>
+      </div>
+
+      <small style="color:var(--muted)">Consejo: intenta pulsar "No"... y te cae un cabezaso 😤</small>
+    </section>
+  </main>
+
+  <!-- Overlay al presionar NO -->
+  <div class="overlay" id="noOverlay">
+    <div class="overlay-card">
+      <h2>¡Como que no Carajooooo! 😠</h2>
+      <p>Intentaste decir "No" Chistosa, pero no me rindo facil y lo sabes, asi que... ¿Salimos juntos?</p>
+      <button class="close" id="noClose">Aceptar</button>
+    </div>
+  </div>
+
+  <!-- Overlay al presionar SI (con la ilustración del árbol de corazones) -->
+
+  <div class="overlay" id="yesOverlay">
+  <div class="overlay-card">
+    <!-- Video en lugar de imagen -->
+    <video autoplay loop muted playsinline style="width:100%;border-radius:15px;">
+      <source src="gatito.mp4" type="video/mp4">
+      Tu navegador no soporta videos HTML5.
+    </video>
+
+    <h2>Muchas gracias Mi Amor </h2>
+    <p id="startDay" style="margin-top:10px;font-size:0.9rem;color:#666">Si pudiera elegir un lugar seguro, sería a tu lado.<br>Cuanto más tiempo estoy contigo, más te amo...</p>
+    <p style="margin-top:10px;font-size:0.9rem;color:#444">
+      Nuestra aventura oficial comienza desde:<br>
+      <span id="timeTogether"></span>
+    </p>
+    <button  id="yesClose" ><a class="close" href="propuesta.html">Tulipan Africano</a></button>
+  </div>
+</div>
+
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const btnWrap = document.getElementById('btnWrap');
+    const noOverlay = document.getElementById('noOverlay');
+    const yesOverlay = document.getElementById('yesOverlay');
+    const yesBtn = document.getElementById('yesBtn');
+    const noClose = document.getElementById('noClose');
+    const yesClose = document.getElementById('yesClose');
+    const timeTogether = document.getElementById('timeTogether');
+
+    // mover el botón NO
+    function moveNoButton() {
+      const wrapRect = btnWrap.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = wrapRect.width - btnRect.width;
+      const maxY = wrapRect.height - btnRect.height;
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = Math.floor(Math.random() * maxX) + 'px';
+      noBtn.style.top = Math.floor(Math.random() * maxY) + 'px';
+      noBtn.style.transition = 'left .25s ease, top .25s ease';
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); moveNoButton(); }, {passive:false});
+
+    noBtn.addEventListener('click', function(e){ e.stopPropagation(); showOverlay(noOverlay); });
+    yesBtn.addEventListener('click', function(){ showOverlay(yesOverlay); });
+
+    function showOverlay(el){ el.classList.add('show'); }
+    function hideOverlay(el){ el.classList.remove('show'); }
+
+    noClose.addEventListener('click', function(){ hideOverlay(noOverlay); });
+    yesClose.addEventListener('click', function(){ hideOverlay(yesOverlay); });
+
+    [noOverlay, yesOverlay].forEach(ov => {
+      ov.addEventListener('click', (e) => { if (e.target === ov) hideOverlay(ov); });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape'){
+        hideOverlay(noOverlay); hideOverlay(yesOverlay);
+      }
+    });
+
+  let startDateYes; 
+  let interval;
+
+  document.getElementById("yesBtn").addEventListener("click", () => {
+    // guarda el momento en que presiona Sí
+    startDateYes = new Date();
+
+    // muestra el día en que empezó
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    const startDay = startDateYes.toLocaleDateString('es-ES', options);
+
+    document.getElementById("startDay").textContent = 
+      `Iniciamos oficialmente el ${startDay}`;
+
+    // si ya había un contador, lo limpiamos
+    if(interval){
+      clearInterval(interval);
+    }
+
+    // contador desde 0
+    interval = setInterval(() => {
+      const now = new Date();
+      const diff = now - startDateYes;
+      const days = Math.floor(diff / (1000*60*60*24));
+      const hours = Math.floor((diff / (1000*60*60)) % 24);
+      const minutes = Math.floor((diff / (1000*60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("timeTogether").textContent =
+        `${days} días, ${hours} horas, ${minutes} minutos, ${seconds} segundos`;
+    }, 1000);
+  });
+  </script>
+</body>
+</html>

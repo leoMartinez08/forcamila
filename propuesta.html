@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Para el amor de mi vida</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: #ffeef4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .tree {
+            position: relative;
+            width: 500px;
+            height: 500px;
+        }
+
+        /* Tronco animado */
+        .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 0;
+            background: #0c8b56;
+            border-radius: 10px;
+            z-index: 1;
+            animation: growTrunk 2s forwards;
+        }
+
+        @keyframes growTrunk {
+            to {
+                height: 150px;
+            }
+        }
+
+        /* Copa del árbol */
+        .crown {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: showCrown 2s forwards;
+            animation-delay: 2s;
+            /* después del tronco */
+        }
+
+        @keyframes showCrown {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .leaf {
+            position: absolute;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Corazones cayendo */
+        .falling-heart {
+            position: absolute;
+            top: -10px;
+            font-size: 18px;
+            color: #ff4d6d;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Texto romántico */
+        .message {
+            width: 40%;
+            font-size: 18px;
+            color: #444;
+            line-height: 1.5;
+        }
+
+        .message strong {
+            color: #d6336c;
+        }
+
+        #timer {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #222;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="message">
+            <p><strong>Para Mi Niña Bonita:</strong><br>
+                Se que quizás me demoré un poco en pedirtelo pero queria que fuera algo distinto y poco común ya me
+                conoces y sabes que no soy fan de lo tradicional, bueno tambien tenia la duda en proponertelo en medio
+                de tus viajes de campo ya que se que son muy importantes para ti, pero bueno quiero que sepas que a
+                pesar de las altas y bajas tanto tuyas como mias estaré alli para apoyarte, darte animos, brindarte mi
+                cariño y sobre todo hacerte saber de que no estas sola y que le importas mucho a alguien, casi lo olvido
+                tambien para limpiarte tus moquitos JAJA, te diria muchas mas cosas pero eso mejor lo guardamos para
+                cuando estemos juntos, por ultimo muchas gracias por darme esta oportunidad de acompañarte y no dudes
+                que te respetaré y haré lo posible para hacerte la niña más feliz. <br>
+                -Te Quiero amor 💚</p>
+
+            <p id="timer"></p>
+        </div>
+
+        <div class="tree" id="tree">
+            <div class="trunk"></div>
+            <div class="crown" id="crown"></div>
+        </div>
+    </div>
+
+    <script>
+        const crown = document.getElementById("crown");
+
+        const colors = ["#ff4d6d", "#ff8fa3", "#ffb3c6", "#ffc2d1", "#ffe5ec", "#ffcc00", "#ff914d"];
+
+        // Generar corazones dentro del corazón (no solo el borde)
+        function generateHeartFill() {
+            let scale = 12;
+            for (let i = 0; i < 500; i++) { // más corazones = copa más llena
+                let t = Math.random() * 2 * Math.PI;
+                let r = Math.random(); // relleno
+                let x = 16 * Math.pow(Math.sin(t), 3);
+                let y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+
+                x *= r; // multiplica por random para dispersar en el área
+                y *= r;
+
+                let posX = 250 + x * scale;
+                let posY = 200 - y * scale;
+
+                const leaf = document.createElement("div");
+                leaf.classList.add("leaf");
+                leaf.innerHTML = "❤";
+                leaf.style.color = colors[Math.floor(Math.random() * colors.length)];
+                leaf.style.left = posX + "px";
+                leaf.style.top = posY + "px";
+
+                crown.appendChild(leaf);
+            }
+        }
+
+        // Corazones cayendo
+        function fallingHearts() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("falling-heart");
+                heart.innerHTML = "❤";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.color = ["#ff4d6d", "#ff8fa3", "#ffb347"][Math.floor(Math.random() * 3)];
+                heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+                heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }, 500);
+        }
+
+        // Contador de tiempo
+        // function startTimer() {
+        //   const startDate = new Date("2024-01-01 00:00:00"); // Cambia esta fecha
+        //   const timerEl = document.getElementById("timer");
+
+        //   setInterval(() => {
+        //     const now = new Date();
+        //     const diff = now - startDate;
+
+        //     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        //     const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        //     const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        //     const seconds = Math.floor((diff / 1000) % 60);
+
+        //     timerEl.textContent = `Mi amor por ti comenzó hace: ${days} días ${hours} horas ${minutes} minutos ${seconds} segundos 💞`;
+        //   }, 1000);
+        // }
+
+        // Iniciar animaciones
+        generateHeartFill();
+        fallingHearts();
+        startTimer();
+    </script>
+
+    <audio autoplay loop hidden>
+        <source src="14 de febrero.mp3" type="audio/mp3">
+    </audio>
+</body>
+
+</html>
